@@ -1,0 +1,1 @@
+ALTER USER bookstore_app ACCOUNT UNLOCK;
