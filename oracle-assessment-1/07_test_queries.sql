@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 SELECT b.title, a.first_name, a.last_name, c.category_name, b.price
 FROM books b
 JOIN authors a ON b.author_id = a.author_id

@@ -1,3 +1,4 @@
+-- Run as: SYSTEM
 CREATE USER bookstore_app
 IDENTIFIED BY Bookstore123
 DEFAULT TABLESPACE bookstore_data

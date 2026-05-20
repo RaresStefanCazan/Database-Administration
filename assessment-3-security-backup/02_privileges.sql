@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON books
 TO bookstore_admin_role;

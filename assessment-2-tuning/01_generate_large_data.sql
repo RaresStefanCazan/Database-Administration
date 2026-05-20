@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 BEGIN
     FOR i IN 1..10000 LOOP
         INSERT INTO customers (first_name, last_name, email, phone)

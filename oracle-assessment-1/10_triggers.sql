@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 CREATE OR REPLACE TRIGGER trg_reduce_stock
 AFTER INSERT ON order_items
 FOR EACH ROW

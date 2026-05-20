@@ -1,3 +1,4 @@
+-- Run as: SYSTEM
 CREATE ROLE bookstore_admin_role;
 CREATE ROLE bookstore_employee_role;
 CREATE ROLE bookstore_customer_role;

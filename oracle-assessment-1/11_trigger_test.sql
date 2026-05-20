@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 SELECT title, stock_quantity
 FROM books
 WHERE book_id = 1;

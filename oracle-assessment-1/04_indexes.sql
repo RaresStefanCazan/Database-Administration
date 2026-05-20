@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 CREATE INDEX idx_books_author
 ON books(author_id)
 TABLESPACE bookstore_index;

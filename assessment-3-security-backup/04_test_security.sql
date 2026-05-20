@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_CUSTOMER / BOOKSTORE_EMPLOYEE / BOOKSTORE_ADMIN
 // customer
 SELECT * FROM bookstore_app.books;
 

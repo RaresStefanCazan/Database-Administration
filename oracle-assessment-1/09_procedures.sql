@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 CREATE OR REPLACE PROCEDURE add_customer (
     p_first_name IN VARCHAR2,
     p_last_name IN VARCHAR2,

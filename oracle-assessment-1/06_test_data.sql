@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 INSERT INTO authors (first_name, last_name, birth_date) VALUES ('George', 'Orwell', DATE '1903-06-25');
 INSERT INTO authors (first_name, last_name, birth_date) VALUES ('J.K.', 'Rowling', DATE '1965-07-31');
 INSERT INTO authors (first_name, last_name, birth_date) VALUES ('J.R.R.', 'Tolkien', DATE '1892-01-03');

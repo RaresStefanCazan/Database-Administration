@@ -1,3 +1,4 @@
+-- Run as: BOOKSTORE_APP
 CREATE OR REPLACE VIEW vw_book_inventory AS
 SELECT
     b.book_id,

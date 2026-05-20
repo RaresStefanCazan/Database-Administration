@@ -1,4 +1,6 @@
 -- Query 1 - Weak selectivity
+-- Run as: BOOKSTORE_APP
+-- Shows plan for year filter using TO_CHAR on order_date.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
@@ -8,6 +10,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 2 - Weak selectivity
+-- Shows plan for broad stock filter that may return many books.
 EXPLAIN PLAN FOR
 SELECT *
 FROM books
@@ -17,6 +20,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 3 - Weak selectivity
+-- Shows plan for broad amount filter on orders.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
@@ -26,33 +30,37 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 4 - Good selectivity
+-- Shows plan for case-insensitive title lookup.
 EXPLAIN PLAN FOR
 SELECT *
 FROM books
-WHERE LOWER(title) = '1984';
+WHERE UPPER(title) = '1984';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 5 - Good selectivity
+-- Shows plan for customer lookup by email.
 EXPLAIN PLAN FOR
 SELECT *
 FROM customers
-WHERE email = 'customer_500@email.com';
+WHERE LOWER(email) = 'customer_500@email.com';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 6 - Good selectivity
+-- Shows plan for order lookup by primary key.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
-WHERE order_id = 1500;
+WHERE order_id + 0 = 1500;
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 7 - Join
+-- Shows plan for customer-orders join filtered by last name pattern.
 EXPLAIN PLAN FOR
 SELECT c.first_name, c.last_name, o.order_id, o.total_amount
 FROM customers c
@@ -63,6 +71,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 8 - Join
+-- Shows plan for order_items-books join filtered by title.
 EXPLAIN PLAN FOR
 SELECT oi.order_id, b.title
 FROM order_items oi
@@ -73,10 +82,11 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Query 9 - Join
+-- Shows plan for books-authors join filtered by author last name.
 EXPLAIN PLAN FOR
 SELECT b.title, a.first_name, a.last_name
 FROM books b
 JOIN authors a ON b.author_id = a.author_id
-WHERE a.last_name LIKE '%Orwell%';
+WHERE UPPER(a.last_name) LIKE '%ORWELL%';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);

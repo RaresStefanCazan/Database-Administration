@@ -1,3 +1,4 @@
+-- Run as: SYSTEM
 CREATE AUDIT POLICY bookstore_books_policy
 ACTIONS
     SELECT ON bookstore_app.books,

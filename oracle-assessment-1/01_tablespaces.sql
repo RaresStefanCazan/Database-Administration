@@ -1,3 +1,4 @@
+-- Run as: SYSTEM
 CREATE TABLESPACE bookstore_data
 DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/bookstore_data01.dbf'
 SIZE 100M

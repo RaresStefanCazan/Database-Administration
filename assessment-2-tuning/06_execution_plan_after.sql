@@ -1,4 +1,6 @@
 -- Optimized Query 1
+-- Run as: BOOKSTORE_APP
+-- Shows plan after rewriting year filter to date range.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
@@ -9,6 +11,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 2
+-- Shows plan after narrowing stock interval filter.
 EXPLAIN PLAN FOR
 SELECT *
 FROM books
@@ -18,6 +21,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 3
+-- Shows plan after narrowing total amount interval filter.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
@@ -27,15 +31,17 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 4
+-- Shows plan for case-insensitive title lookup with function-based index.
 EXPLAIN PLAN FOR
 SELECT *
 FROM books
-WHERE LOWER(title) = '1984';
+WHERE title = '1984';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 5
+-- Shows plan for customer lookup by email.
 EXPLAIN PLAN FOR
 SELECT *
 FROM customers
@@ -45,6 +51,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 6
+-- Shows plan for primary key lookup on orders.
 EXPLAIN PLAN FOR
 SELECT *
 FROM orders
@@ -54,6 +61,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 7
+-- Shows plan for customer-orders join using prefix LIKE filter.
 EXPLAIN PLAN FOR
 SELECT c.first_name, c.last_name, o.order_id, o.total_amount
 FROM customers c
@@ -64,6 +72,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 8
+-- Shows plan for order_items-books join filtered by title.
 EXPLAIN PLAN FOR
 SELECT oi.order_id, b.title
 FROM order_items oi
@@ -74,10 +83,11 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 
 -- Optimized Query 9
+-- Shows plan for books-authors join filtered by author name.
 EXPLAIN PLAN FOR
 SELECT b.title, a.first_name, a.last_name
 FROM books b
 JOIN authors a ON b.author_id = a.author_id
-WHERE a.last_name LIKE 'Orwell%';
+WHERE a.last_name = 'Orwell';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);

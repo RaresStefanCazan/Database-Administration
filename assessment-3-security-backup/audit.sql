@@ -1,7 +1,7 @@
-//system
+-- Run as: SYSTEM
 SELECT
-    event_timestamp,
-    dbusername,
+  event_timestamp,
+  dbusername,
     action_name,
     object_schema,
     object_name
